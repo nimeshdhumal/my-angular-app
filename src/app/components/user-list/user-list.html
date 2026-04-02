@@ -1,0 +1,45 @@
+<h2>User-List</h2>
+
+<!doctype html>
+<html lang="en" xml:lang="en">
+  <head>
+    <title>User Table</title>
+    <style>
+      table {
+        border-collapse: collapse;
+        width: 50%;
+      }
+      th,
+      td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>feature</th>
+        <th>feature</th>
+      </tr>
+      @for (users of usersData(); track users.id) {
+        <tr>
+          <td>{{ users.id }}</td>
+          <td>{{ users.name }}</td>
+          <td>{{ users.email }}</td>
+          <td>{{ users.age }}</td>
+          <td><button (click)="editUser(users.id)">Edit</button></td>
+          <td><button (click)="deleteUser(users.id)">Delete</button></td>
+        </tr>
+      }
+    </table>
+  </body>
+</html>
